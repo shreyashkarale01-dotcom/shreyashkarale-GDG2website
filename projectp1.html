@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google Development Group</title>
+
+<link rel="stylesheet" href="projectp2.css">
+<script defer src="projectp3.js"></script>
+
+<style>
+/* Animated Google Heading */
+@keyframes googleColors {
+  0% { color:#4285F4; }
+  20% { color:#EA4335; }
+  40% { color:#FBBC05; }
+  60% { color:#34A853; }
+  80% { color:#EA4335; }
+  100% { color:#4285F4; }
+}
+.main-heading span.google-anim {
+  animation: googleColors 4s infinite;
+}
+.hero-thumbnail .float-card {
+  width:60px;
+  height:60px;
+  border-radius:12px;
+  position:absolute;
+  animation: float 5s infinite ease-in-out alternate;
+  opacity:0.7;
+}
+.red-bg{background:#EA4335; top:20%; left:10%; animation-delay:0s;}
+.blue-bg{background:#4285F4; top:40%; left:70%; animation-delay:1s;}
+.yellow-bg{background:#FBBC05; top:60%; left:30%; animation-delay:2s;}
+.green-bg{background:#34A853; top:80%; left:50%; animation-delay:3s;}
+
+@keyframes float {
+  0%{transform:translateY(0px) rotate(0deg);}
+  50%{transform:translateY(-20px) rotate(15deg);}
+  100%{transform:translateY(0px) rotate(0deg);}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div class="loader">
+  <div class="gdg-logo">
+    <span class="blue">G</span>
+    <span class="red">D</span>
+    <span class="yellow">G</span>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-left">
+    <div class="gdg-logo small">
+      <span class="blue">G</span>
+      <span class="red">D</span>
+      <span class="yellow">G</span>
+    </div>
+
+    <!-- GOOGLE COLOR ANIMATED HEADING -->
+    <h2 class="main-heading">
+      <span class="google-anim">G</span>
+      <span class="google-anim">o</span>
+      <span class="google-anim">o</span>
+      <span class="google-anim">g</span>
+      <span class="google-anim">l</span>
+      <span class="google-anim">e</span>
+      <span style="color:white;"> Development Group</span>
+    </h2>
+  </div>
+
+  <div class="nav-right">
+    <button onclick="showHome()">Home</button>
+    <button onclick="showEvents()">Events</button>
+    <button onclick="openLogin()">Login</button>
+    <button onclick="openSignup()">Signup</button>
+
+    <!-- DARK LIGHT TOGGLE -->
+    <div class="theme-toggle" onclick="toggleMode()">
+      <span>☀️</span>
+      <span>🌙</span>
+      <div class="slider"></div>
+    </div>
+  </div>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="section active">
+  <div class="hero">
+    <h1>Empowering Developers 🚀</h1>
+    <p>Build • Learn • Connect • Innovate</p>
+    <button onclick="showEvents()">Explore Events</button>
+
+    <!-- Fancy Animated Thumbnail -->
+    <div class="hero-thumbnail">
+      <div class="float-card red-bg"></div>
+      <div class="float-card blue-bg"></div>
+      <div class="float-card yellow-bg"></div>
+      <div class="float-card green-bg"></div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events" class="section">
+  <h2>Upcoming GDG Events</h2>
+  <div class="event-container" id="eventList"></div>
+</section>
+
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginModal">
+  <div class="form-box">
+    <h2>Sign In</h2>
+
+    <div class="input-group">
+      <input type="email" id="loginEmail" required>
+      <label>Email</label>
+    </div>
+
+    <div class="input-group">
+      <input type="password" id="loginPassword" required>
+      <label>Password</label>
+    </div>
+
+    <button type="button" onclick="loginUser()">Login</button>
+
+    <!-- SOCIAL LOGIN -->
+    <div class="social-login">
+      <div class="social-btn google">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg">
+        Sign in with Google
+      </div>
+      <div class="social-btn microsoft">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows8/windows8-original.svg">
+        Sign in with Microsoft
+      </div>
+      <div class="social-btn github">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg">
+        Sign in with GitHub
+      </div>
+    </div>
+
+    <span class="close" onclick="closeLogin()">×</span>
+  </div>
+</div>
+
+<!-- SIGNUP MODAL -->
+<div class="modal" id="signupModal">
+  <div class="form-box">
+    <h2>Create Account</h2>
+
+    <div class="input-group"><input type="text" id="name" required><label>Full Name</label></div>
+    <div class="input-group"><input type="text" id="college" required><label>College Name</label></div>
+    <div class="input-group"><input type="text" id="enroll" required><label>Enrollment Number</label></div>
+    <div class="input-group"><input type="email" id="email" required><label>Email</label></div>
+    <div class="input-group"><input type="text" id="branch" required><label>Branch</label></div>
+
+    <div class="input-group">
+      <select id="year" required>
+        <option value=""></option>
+        <option>1st Year</option>
+        <option>2nd Year</option>
+        <option>3rd Year</option>
+        <option>4th Year</option>
+      </select>
+      <label>Year</label>
+    </div>
+
+    <div class="input-group"><input type="password" id="password" required><label>Password</label></div>
+
+    <button type="button" onclick="registerUser()">Register</button>
+
+    <!-- SOCIAL LOGIN -->
+    <div class="social-login">
+      <div class="social-btn google">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg">
+        Sign in with Google
+      </div>
+      <div class="social-btn microsoft">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows8/windows8-original.svg">
+        Sign in with Microsoft
+      </div>
+      <div class="social-btn github">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg">
+        Sign in with GitHub
+      </div>
+    </div>
+
+    <span class="close" onclick="closeSignup()">×</span>
+  </div>
+</div>
+
+<!-- EVENT REGISTRATION -->
+<div class="modal" id="eventModal">
+  <div class="form-box">
+    <h2>Event Registration</h2>
+
+    <div class="input-group"><input type="text" id="eventName" required><label>Full Name</label></div>
+    <div class="input-group"><input type="email" id="eventEmail" required><label>Email</label></div>
+
+    <button type="button" onclick="eventRegister()">Register</button>
+    <span class="close" onclick="closeEvent()">×</span>
+  </div>
+</div>
+
+<div id="successPopup" class="success-popup">Success 🎉</div>
+
+</body>
+</html>
